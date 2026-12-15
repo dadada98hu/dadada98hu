@@ -1,13 +1,19 @@
-### dadada98hu
+<p align="center">
+  <img src="assets/banner.png" width="100%" alt="dadada98hu — small macOS & AI tools in Swift" />
+</p>
 
-Building small macOS tools in Swift and tinkering with local AI workflows.
+Building small macOS utilities in Swift and practical local AI tools. Minimal dependencies, native feel, localized in 8 languages.
 
-- **X / Twitter**: [@dadada98hu](https://x.com/dadada98hu) (dev notes and updates)
+- **X**: [@dadada98hu](https://x.com/dadada98hu) — build notes, weird bugs, and releases
 
-### Projects
+### Shipped
 
-- [**edge-pad**](https://github.com/dadada98hu/edge-pad) — Native Swift 6 menu bar app for Mac trackpad edge slides (brightness, volume, scroll), corner taps, and a floating HUD under the notch. Zero third-party deps, 8 languages.
-- [**x-post-stamper**](https://github.com/dadada98hu/x-post-stamper) — Browser extension (Chrome, Firefox, Safari) that dims engagement-bait, low-effort quote tweets, and scams on X using Gemini Decisions (0 output tokens), OpenAI-compatible APIs, or local Ollama. 8 languages.
-- [**homebrew-tap**](https://github.com/dadada98hu/homebrew-tap) — Homebrew Cask tap for installing my macOS apps (`brew install --cask dadada98hu/tap/edge-pad`).
+| Project | What it does | Stack |
+| :--- | :--- | :--- |
+| [**edge-pad**](https://github.com/dadada98hu/edge-pad) | Native menu bar app for Mac trackpad edge slides (brightness, volume, scroll), corner taps, and a notch-docked HUD. | Swift 6 · AppKit · SwiftUI · 0 deps |
+| [**x-post-stamper**](https://github.com/dadada98hu/x-post-stamper) | Browser extension (Chrome / Firefox / Safari) that dims engagement-bait, low-effort quotes, and scams on X via Gemini Decisions, OpenAI-compatible APIs, or local Ollama. | JS · WebExtensions · Local AI |
+| [**homebrew-tap**](https://github.com/dadada98hu/homebrew-tap) | Homebrew Cask tap for installing my macOS apps (`brew install --cask dadada98hu/tap/edge-pad`). | Homebrew Cask |
 
-Mostly working with Swift 6, SwiftUI/AppKit, Apple Silicon, local LLMs, and web extensions.
+### Working with
+
+`Swift 6` · `SwiftUI` · `AppKit` · `Apple Silicon` · `Local LLMs` · `WebExtensions`
