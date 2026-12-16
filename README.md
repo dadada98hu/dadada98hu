@@ -11,7 +11,7 @@ Building small macOS utilities in Swift and practical local AI tools. Minimal de
 | Project | What it does | Stack |
 | :--- | :--- | :--- |
 | [**edge-pad**](https://github.com/dadada98hu/edge-pad) | Native menu bar app for Mac trackpad edge slides (brightness, volume, scroll), corner taps, and a notch-docked HUD. | Swift 6 · AppKit · SwiftUI · 0 deps |
-| [**x-post-stamper**](https://github.com/dadada98hu/x-post-stamper) | Browser extension (Chrome / Firefox / Safari) that dims engagement-bait, low-effort quotes, and scams on X via Gemini Decisions, OpenAI-compatible APIs, or local Ollama. | JS · WebExtensions · Local AI |
+| [**x-post-stamper**](https://github.com/dadada98hu/x-post-stamper) | Browser extension (Chrome / Edge / Firefox / Safari) that dims engagement-bait, low-effort quotes, and scams on X via OpenAI-compatible APIs, local Ollama, or Gemini Decisions. | JS · WebExtensions · Local AI |
 | [**homebrew-tap**](https://github.com/dadada98hu/homebrew-tap) | Homebrew Cask tap for installing my macOS apps (`brew install --cask dadada98hu/tap/edge-pad`). | Homebrew Cask |
 
 ### Working with
