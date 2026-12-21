@@ -4,6 +4,7 @@
 
 Building small macOS utilities in Swift and practical local AI tools. Minimal dependencies, native feel, localized in 8 languages.
 
+- **Website**: [raydock.app](https://raydock.app) — Raydock, multi-AI & agent workspace for Apple devices
 - **X**: [@dadada98hu](https://x.com/dadada98hu) — build notes, weird bugs, and releases
 
 ### Shipped
