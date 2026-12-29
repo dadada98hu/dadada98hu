@@ -11,7 +11,7 @@ Independent macOS & iOS engineer building small, zero-dependency Swift utilities
 
 | Project | What it solves | Install / Stack |
 | :--- | :--- | :--- |
-| [**edge-pad**](https://github.com/dadada98hu/edge-pad) | Slide Mac trackpad edges for brightness & volume with a notch-aware pill HUD and live contact visualizer (`v1.2.3`). | `brew install --cask dadada98hu/tap/edge-pad`<br>Swift 6 · AppKit · SwiftUI · 0 deps |
+| [**edge-pad**](https://github.com/dadada98hu/edge-pad) | Slide Mac trackpad edges for brightness & volume with crisp Taptic Engine detents, a notch-aware pill HUD, and live contact visualizer (`v1.2.4`). | `brew install --cask dadada98hu/tap/edge-pad`<br>Swift 6 · AppKit · SwiftUI · 0 deps |
 | [**x-post-stamper**](https://github.com/dadada98hu/x-post-stamper) | Dims X engagement-bait, clout-chasing quotes, and crypto scams to 36% while keeping quoted primary sources crisp (`v4.3.3`). | Chrome · Edge · Firefox · Safari<br>MV3 · BYOK (Ollama / OpenAI / Gemini) |
 | [**homebrew-tap**](https://github.com/dadada98hu/homebrew-tap) | Official Homebrew Cask tap for installing and updating my open-source macOS apps. | `brew tap dadada98hu/tap` |
 
