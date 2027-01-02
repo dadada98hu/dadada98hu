@@ -1,0 +1,65 @@
+name: Link & Asset Health Check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check-links:
+    name: Verify Profile Links & Images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Check local assets and external HTTPS links
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          text = Path("README.md").read_text(encoding="utf-8")
+
+          # 1. Verify local asset paths exist
+          local_srcs = re.findall(r'(?:src|srcset)="(assets/[^"]+)"', text)
+          assert local_srcs, "No local banner assets found"
+          for rel in local_srcs:
+              p = Path(rel)
+              assert p.is_file() and p.stat().st_size > 0, f"Missing local asset: {rel}"
+              print(f"OK local: {rel} ({p.stat().st_size} bytes)")
+
+          # 2. Verify external HTTPS links (skip x.com anti-bot endpoints)
+          urls = sorted(set(re.findall(r'https://[^\s)"<>]+', text)))
+          errors = []
+          for u in urls:
+              if u.startswith("https://x.com/"):
+                  print(f"SKIP bot-gated: {u}")
+                  continue
+              req = urllib.request.Request(u, headers={"User-Agent": "dadada98hu-profile-check/1.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      code = resp.getcode()
+                      if code >= 400:
+                          errors.append((u, code))
+                      else:
+                          print(f"OK {code}: {u}")
+              except urllib.error.HTTPError as e:
+                  # GitHub occasionally rate-limits anonymous PR checks with 429
+                  if e.code == 429:
+                      print(f"WARN 429 (rate-limited): {u}")
+                  else:
+                      errors.append((u, e.code))
+              except Exception as e:
+                  errors.append((u, str(e)))
+
+          if errors:
+              print("FAILED LINKS:", errors, file=sys.stderr)
+              sys.exit(1)
+          print(f"All checked links/assets healthy ({len(urls)} URLs).")
+          PY
